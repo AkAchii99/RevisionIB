@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IB Revision v2 — Study Guide Complet</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">IB <span>Revision</span> <span class="logo-version">v2</span></div>
+    <nav class="nav">
+      <button class="nav-btn active" onclick="showSection('fiches')" id="btn-fiches">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+        </svg>
+        <span id="lbl-fiches">Fiches</span>
+      </button>
+      <button class="nav-btn" onclick="showSection('flash')" id="btn-flash">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="5" width="20" height="14" rx="2"/>
+          <line x1="2" y1="10" x2="22" y2="10"/>
+        </svg>
+        <span>Flashcards</span>
+      </button>
+      <button class="nav-btn" onclick="showSection('quiz')" id="btn-quiz">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        <span>Quiz</span>
+      </button>
+    </nav>
+  </div>
+  <div class="header-right">
+    <span class="hinfo" id="hinfo"></span>
+    <button class="lang-btn" onclick="toggleLang()" id="lbtn">EN</button>
+  </div>
+</header>
+
+<main class="main">
+
+  <div class="section visible" id="section-fiches">
+    <div class="fw">
+      <div class="fnav" id="fnav"></div>
+      <div class="fd" id="fd"></div>
+    </div>
+  </div>
+
+  <div class="section" id="section-flash">
+    <div class="fh">
+      <h2 id="fhtitle">Flashcards</h2>
+      <button class="fcfbtn fcfbtn-sm" onclick="resetDeck()">
+        <span id="lbl-reset">Recommencer</span>
+      </button>
+    </div>
+    <div class="fstats">
+      <div class="sc sg"><span class="sn" id="fc-good">0</span><span class="sl" id="lbl-good">Sus</span></div>
+      <div class="sc sm"><span class="sn" id="fc-mid">0</span><span class="sl" id="lbl-mid">À revoir</span></div>
+      <div class="sc sb"><span class="sn" id="fc-bad">0</span><span class="sl" id="lbl-bad">À retravailler</span></div>
+      <div class="sc st"><span class="sn" id="fc-rem">0</span><span class="sl" id="lbl-rem">Restantes</span></div>
+    </div>
+    <div class="frow" id="fc-filters"></div>
+    <div class="fprow">
+      <span id="fc-prog">0/0</span>
+      <div class="fbw"><div class="fbar" id="fbar" style="width:0%"></div></div>
+      <span id="fc-topic" class="fc-topic-label"></span>
+    </div>
+    <div id="fc-area"></div>
+  </div>
+
+  <div class="section" id="section-quiz">
+    <div class="qwrap" id="quiz-area"></div>
+  </div>
+
+</main>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
